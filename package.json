@@ -1,7 +1,7 @@
 {
   "name": "meshviewer",
   "version": "1.0.6",
-  "description": "3D viewer for Linux",
+  "description": "3D viewer for Linux, macOS and Windows",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -72,6 +72,11 @@
       {
         "ext": "glb",
         "name": "GLB File",
+        "role": "Viewer"
+      },
+      {
+        "ext": "stl",
+        "name": "STL File",
         "role": "Viewer"
       }
     ]

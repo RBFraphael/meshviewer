@@ -6,13 +6,58 @@
     <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
-    <div id="mesh-status" style="display:none;">
-        <p><strong>File: </strong><span id="filename"></span></p>
-        <p><strong>Triangles: </strong><span id="triangles"></span></p>
+    <div id="app">
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <div id="sidebar-title-row">
+                    <span id="sidebar-title">Models</span>
+                    <span id="model-count">0</span>
+                </div>
+                <div id="sidebar-hint">Open files or a folder to build a playlist</div>
+            </div>
+            <div id="playlist" aria-label="Model playlist"></div>
+            <div id="bg-section">
+                <div id="bg-title-row">
+                    <span id="bg-title">Background</span>
+                    <span id="bg-current-label">Mid gray</span>
+                </div>
+                <div id="bg-swatches">
+                    <button type="button" class="bg-swatch" data-bg="#000000" title="Black" aria-label="Black background" style="background:#000000;"></button>
+                    <button type="button" class="bg-swatch" data-bg="#1e1e1e" title="Charcoal" aria-label="Charcoal background" style="background:#1e1e1e;"></button>
+                    <button type="button" class="bg-swatch" data-bg="#6e7378" title="Mid gray" aria-label="Mid gray background" style="background:#6e7378;"></button>
+                    <button type="button" class="bg-swatch" data-bg="#cfcfcf" title="Light gray" aria-label="Light gray background" style="background:#cfcfcf;"></button>
+                    <button type="button" class="bg-swatch" data-bg="#ffffff" title="White" aria-label="White background" style="background:#ffffff;"></button>
+                    <button type="button" class="bg-swatch bg-swatch-checker" data-bg="checker" title="Checkerboard" aria-label="Checkerboard background"></button>
+                    <label class="bg-swatch bg-swatch-custom" title="Custom color" aria-label="Custom background color">
+                        <span class="bg-custom-icon">+</span>
+                        <input id="bg-color-input" type="color" value="#6e7378">
+                    </label>
+                </div>
+            </div>
+            <div id="sidebar-footer">
+                <button id="prev-btn" class="nav-btn" type="button" title="Previous model (Up Arrow)">&#9650; Prev</button>
+                <button id="next-btn" class="nav-btn" type="button" title="Next model (Down Arrow)">Next &#9660;</button>
+            </div>
+        </aside>
+        <main id="main">
+            <div id="mesh-status">
+                <div class="status-row"><span class="status-label">File:</span> <span id="filename">No model loaded</span></div>
+                <div class="status-row"><span class="status-label">Position:</span> <span id="position">-</span></div>
+                <div class="status-row"><span class="status-label">Triangles:</span> <span id="triangles">-</span></div>
+                <div class="status-row status-muted" id="status-message"></div>
+            </div>
+            <div id="viewer">
+                <p id="msg">Drag &amp; drop 3D files or a folder here<br>Press <strong id="open-shortcut">Ctrl + O</strong> to open file(s)<br>Press <strong id="open-folder-shortcut">Ctrl + Shift + O</strong> to open a folder<br><br>Supported: FBX, OBJ (+MTL), GLTF, GLB, STL<br><span class="msg-sub">Tip: drop an image to apply it as a texture</span></p>
+            </div>
+            <div id="loading-overlay" style="display:none;">
+                <div id="loading-box">
+                    <div class="spinner"></div>
+                    <div id="loading-text">Loading...</div>
+                </div>
+            </div>
+        </main>
     </div>
-    <div id="viewer">
-        <p id="msg">Drag & drop 3D file here<br>Press <strong id="open-shortcut">Ctrl + O</strong> and select 3D file<br>Go to <strong id="open-path">File > Open 3D File</strong> and select 3D file<br><br>Supported 3D files: FBX, OBJ, GLTF, GLB</p>
-    </div>
+
     <script>
         if(typeof module === 'object'){
             window.module = module;
